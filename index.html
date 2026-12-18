@@ -87,15 +87,25 @@
           <small id="max-score-label">Maksimal: 550</small>
         </div>
       </div>
+
       <button onclick="location.reload()" class="btn btn-primary">Ulangi Simulasi</button>
     </div>
+<div class="supabase-box" style="margin: 20px 0; padding: 15px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;">
+     <h4>Simpan Skor ke Leaderboard</h4>
+     <input type="text" id="participant-name" placeholder="Masukkan nama kamu..." style="padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; margin-right: 8px;">
+     <button id="btn-save-score" class="btn btn-primary">Simpan Skor</button>
+     <p id="save-status" style="margin-top: 8px; font-size: 13px;"></p>
 
+     <h4 style="margin-top: 16px;">Top 10 Leaderboard</h4>
+     <div id="leaderboard-list" style="margin-top: 8px; font-size: 13px; text-align: left;">Memuat peringkat...</div>
+   </div>
     <div class="review-card">
       <h3>Evaluasi & Pembahasan Jawaban</h3>
       <div id="review-list"></div>
     </div>
   </section>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="questions.js"></script>
   <script src="questions_skb.js"></script>
   <script src="script.js"></script>

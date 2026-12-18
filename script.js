@@ -279,6 +279,83 @@ function finishExam() {
   }
 }
 
-// Mulai Aplikasi
 renderQuestion();
 startTimer();
+
+// ==================== KONEKSI SUPABASE ====================
+const SUPABASE_URL = "https://witmznvvlddatlwvfbdt.supabase.co";
+const SUPABASE_KEY = "sb_publishable_4yZHL5nOWsvk_L5W5r2dPw_8Fnsc5pl";
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+// Fungsi ambil data Top 10 Leaderboard
+async function loadLeaderboard() {
+  const listEl = document.getElementById("leaderboard-list");
+  if (!listEl) return;
+
+  const { data, error } = await supabaseClient
+    .from("hasil_ujian")
+    .select("nama_peserta, mode, total_skor, status")
+    .order("total_skor", { ascending: false })
+    .limit(10);
+
+  if (error) {
+    listEl.innerHTML = `<span style="color:red;">Gagal memuat: ${error.message}</span>`;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    listEl.innerHTML = "Belum ada skor yang tersimpan. Jadilah yang pertama!";
+    return;
+  }
+
+  listEl.innerHTML = data.map((row, i) => `
+    <div style="padding: 6px 0; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between;">
+      <span><strong>#${i + 1}</strong> ${row.nama_peserta} <small style="color:#64748b;">(${row.mode})</small></span>
+      <strong>${row.total_skor} poin</strong>
+    </div>
+  `).join("");
+}
+
+// Tombol Simpan Skor ke Database
+const btnSaveScore = document.getElementById("btn-save-score");
+if (btnSaveScore) {
+  btnSaveScore.onclick = async () => {
+    const nameInput = document.getElementById("participant-name");
+    const statusEl = document.getElementById("save-status");
+    const nama = nameInput.value.trim();
+
+    if (!nama) {
+      statusEl.innerHTML = `<span style="color:#dc2626;">Isi nama dulu sebelum menyimpan!</span>`;
+      return;
+    }
+
+    const skorTWK = Number(document.getElementById("score-twk").textContent) || 0;
+    const skorTIU = Number(document.getElementById("score-tiu").textContent) || 0;
+    const skorTKP = Number(document.getElementById("score-tkp").textContent) || 0;
+    const totalSkor = Number(document.getElementById("score-total").textContent) || 0;
+    const statusText = document.getElementById("status-banner").textContent;
+
+    statusEl.textContent = "Menyimpan ke database...";
+    btnSaveScore.disabled = true;
+
+    const { error } = await supabaseClient.from("hasil_ujian").insert([{
+      nama_peserta: nama,
+      mode: currentMode,
+      skor_twk: skorTWK,
+      skor_tiu: skorTIU,
+      skor_tkp: skorTKP,
+      total_skor: totalSkor,
+      status: statusText
+    }]);
+
+    if (error) {
+      statusEl.innerHTML = `<span style="color:#dc2626;">Gagal menyimpan: ${error.message}</span>`;
+      btnSaveScore.disabled = false;
+    } else {
+      statusEl.innerHTML = `<span style="color:#16a34a;">Berhasil disimpan ke Supabase!</span>`;
+      loadLeaderboard();
+    }
+  };
+}
+
+// Muat leaderboard saat halaman dibuka
+loadLeaderboard();
