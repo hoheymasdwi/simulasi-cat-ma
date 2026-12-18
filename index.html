@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulasi CAT CPNS 2026 - Mahkamah Agung</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="cat-header">
+    <div class="header-left">
+      <h1 id="exam-title">CAT BKN - SIMULASI SKD CPNS 2026</h1>
+      <p>Formasi: Penata Kelola Sistem dan Teknologi Informasi - Mahkamah Agung RI</p>
+      <div class="mode-switcher">
+        <button id="mode-skd" class="mode-btn active">Mode SKD (110 Soal)</button>
+        <button id="mode-skb" class="mode-btn">Mode SKB TI MA (30 Soal)</button>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="timer-box">
+        <span>Sisa Waktu</span>
+        <strong id="timer">100:00</strong>
+      </div>
+      <button id="btn-pause" class="btn btn-warning">⏸ Pause</button>
+    </div>
+  </header>
+
+  <main id="exam-container" class="cat-main">
+    <section class="question-panel">
+      <div class="question-meta">
+        <span id="question-category" class="badge">TWK</span>
+        <span id="question-number">Soal No. 1</span>
+      </div>
+      <div id="question-text" class="question-text">Memuat soal...</div>
+      <div id="options-container" class="options-list"></div>
+
+      <div class="action-buttons">
+        <button id="btn-prev" class="btn btn-secondary">← Sebelumnya</button>
+        <button id="btn-save-next" class="btn btn-primary">Simpan & Lanjutkan →</button>
+        <button id="btn-doubt" class="btn btn-doubt">☐ Ragu-Ragu</button>
+        <button id="btn-skip" class="btn btn-warning">Lewati</button>
+      </div>
+    </section>
+
+    <aside class="nav-panel">
+      <!-- Tombol Lompat Cepat Kategori (Otomatis muncul di mode SKD) -->
+      <div id="quick-jump-box" class="quick-jump">
+        <button class="jump-btn" data-target="0">TWK #1</button>
+        <button class="jump-btn" data-target="30">TIU #31</button>
+        <button class="jump-btn" data-target="65">TKP #66</button>
+      </div>
+
+      <div class="stats-summary">
+        <div>Dijawab: <strong id="count-answered" class="text-green">0</strong></div>
+        <div>Ragu: <strong id="count-doubt" class="text-yellow">0</strong></div>
+        <div>Belum: <strong id="count-unanswered" class="text-red">0</strong></div>
+      </div>
+      <div id="number-grid" class="number-grid"></div>
+      <button id="btn-finish" class="btn btn-danger btn-block">Selesai Ujian</button>
+    </aside>
+  </main>
+
+  <section id="result-container" class="result-section hidden">
+    <div class="result-card">
+      <h2 id="result-title">Hasil Simulasi SKD CPNS 2026</h2>
+      <div id="status-banner" class="status-banner"></div>
+      <div id="score-grid-box" class="score-grid">
+        <div class="score-item" id="box-twk">
+          <h3>TWK</h3>
+          <p class="score-val" id="score-twk">0</p>
+          <small>Passing Grade: 65</small>
+        </div>
+        <div class="score-item" id="box-tiu">
+          <h3>TIU</h3>
+          <p class="score-val" id="score-tiu">0</p>
+          <small>Passing Grade: 80</small>
+        </div>
+        <div class="score-item" id="box-tkp">
+          <h3>TKP</h3>
+          <p class="score-val" id="score-tkp">0</p>
+          <small>Passing Grade: 166</small>
+        </div>
+        <div class="score-item total">
+          <h3>TOTAL SKOR</h3>
+          <p class="score-val" id="score-total">0</p>
+          <small id="max-score-label">Maksimal: 550</small>
+        </div>
+      </div>
+      <button onclick="location.reload()" class="btn btn-primary">Ulangi Simulasi</button>
+    </div>
+
+    <div class="review-card">
+      <h3>Evaluasi & Pembahasan Jawaban</h3>
+      <div id="review-list"></div>
+    </div>
+  </section>
+
+  <script src="questions.js"></script>
+  <script src="questions_skb.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
